@@ -28,7 +28,7 @@ When you can also run the `cool` CLI signed in as the user, after you publish a 
 ## Leave a comment or a drawing
 
 - `cool_leave_comment` with `computer`, `page` (default `/`), a `selector` of the one element it is about, and `text`. It shows under your MCP client's name, not the user's, and asks nobody to do anything.
-- A selector is up to 12 steps (300 bytes) joined by ` > `. Each step is an optional tag or `*`, then optionally `#id` or `[id="x"]`, up to two `.class`, `[data-testid="x"]` and `:nth-of-type(n)`. It must match exactly one element. Nothing else is accepted.
+- A selector is up to 12 steps (300 bytes) joined by ` > `. Each step is an optional tag or `*`, then optionally `#id` or `[id="x"]`, up to two `.class`, `[data-testid="x"]` and `:nth-of-type(n)`. It must match exactly one element: when the page is published as files, one that matches several is refused, and one that matches none unless the page runs code that could make it. Nothing else is accepted.
 - To point something out to a person (circle it, underline it, strike it out), draw a comment instead of changing the page: pass `marks`, each naming its element in `el` (same selector rules) and exactly one of:
   - `shape`, drawn by hand to fit the element's text: `ring` (around it), `box` (around it, square), `underline`, `strike` (through it) or `cross` (over it);
   - `write`, a few words written by hand beside the element (printable ASCII and `£ € → ← ↑ ↓ ✓ ✗`; `\n` starts a new line);

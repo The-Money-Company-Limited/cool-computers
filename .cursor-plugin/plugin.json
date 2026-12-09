@@ -9,8 +9,15 @@
   "homepage": "https://www.cool.computer",
   "repository": "https://github.com/The-Money-Company-Limited/cool-computers",
   "license": "MIT",
-  "keywords": ["artifacts", "publishing", "mcp", "collaboration", "vm"],
+  "keywords": [
+    "artifacts",
+    "publishing",
+    "mcp",
+    "collaboration",
+    "vm"
+  ],
   "logo": "assets/icon.svg",
   "skills": "./skills/",
-  "mcpServers": "./.mcp.json"
+  "mcpServers": "./.mcp.json",
+  "version": "0.1.999"
 }

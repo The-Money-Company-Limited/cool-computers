@@ -6,5 +6,6 @@
       "httpUrl": "https://api.cool.computer/mcp"
     }
   },
-  "contextFileName": "skills/cool-computers/SKILL.md"
+  "contextFileName": "skills/cool-computers/SKILL.md",
+  "version": "0.1.999"
 }

@@ -15,7 +15,7 @@
     "vm"
   ],
   "skills": "./skills/",
-  "mcpServers": "./.codex-mcp.json",
+  "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Cool Computers",
     "shortDescription": "Publish what you make and work on it with people",
@@ -38,6 +38,5 @@
     "logo": "./assets/icon.svg",
     "composerIcon": "./assets/icon.svg"
   },
-  "license": "MIT",
-  "version": "0.1.90"
+  "license": "MIT"
 }

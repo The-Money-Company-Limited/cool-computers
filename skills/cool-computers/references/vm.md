@@ -26,7 +26,7 @@ What changes:
 ## Services
 
 - `cool_run_service` saves and starts the computer's one program and keeps it running:
-  - `command`: one shell line that starts the long-running program, such as `node server.js`. It runs again on every restart, so install dependencies once first with `cool_exec`; without that, `npm install && node server.js` works but reinstalls each time.
+  - `command`: one shell line that starts the long-running program, such as `node server.js`. It runs again on every restart, so install dependencies once first with `cool_exec`; an install placed in the command repeats on every restart.
   - `port`: the URL reaches the program on that port, for every path but a site's functions (`/api`); it is ready when the port accepts connections. Ports 3129, 18080 and 18088 are reserved; 8080 is free. Leave `port` out for a bot or worker: it is running once it has stayed up for 5 seconds, and the URL is left as it was. Never add a dummy port.
   - `cwd`: defaults to `/home/runtime/app` with a port and `/home/runtime` without one.
   - `secrets`: a secret set whose keys the program gets as environment variables at every start.

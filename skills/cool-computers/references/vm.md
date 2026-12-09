@@ -1,6 +1,6 @@
 # VMs
 
-Use a VM only when the work needs a process that keeps running, a schedule, a long task or an Ubuntu package or tool. A page, an app that runs in the browser, a small API, a database and an email address all work as artifacts (`publish.md`).
+Use a VM only when the work needs a process that keeps running, a long task or an Ubuntu package or tool. A page, an app that runs in the browser, a small API, a database, a function called on a schedule and an email address all work as artifacts (`publish.md`).
 
 ## What gives a VM
 

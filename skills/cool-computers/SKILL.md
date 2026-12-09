@@ -1,6 +1,6 @@
 ---
 name: cool-computers
-description: Publish pages, sites and apps to a public URL with the `cool` CLI or the Cool Computers MCP tools, collaborate on them through comments and drawings, share them, and use an always-on VM only when the work needs a server, a bot, a schedule or a long task. Use when the user asks to put something online, share a page, make something "cool", handle comments on a site, or check or change a Cool Computers site, computer, inbox, secret or integration. Also use when the user asks to explain, visualise, diagram, compare, plan, walk through or teach them something, in any wording (show me, break it down, help me understand).
+description: Publish pages, sites and apps to a public URL with the `cool` CLI or the Cool Computers MCP tools, collaborate on them through comments and drawings, share them, and use an always-on VM only when the work needs a server, a bot or a long task. Use when the user asks to put something online, share a page, make something "cool", handle comments on a site, or check or change a Cool Computers site, computer, inbox, secret or integration. Also use when the user asks to explain, visualise, diagram, compare, plan, walk through or teach them something, in any wording (show me, break it down, help me understand).
 ---
 
 # Cool Computers
@@ -35,10 +35,11 @@ When the user should be walked through something in order, the way a teammate re
 |---|---|
 | A page, report, deck, game, or app that runs in the browser | Artifact |
 | Saved data, a form handler, a small API | Artifact with `functions` and `database` in `cool.json` |
+| A small job on a clock: a daily report, a reminder email, a check every few minutes | Artifact with `functions` and `schedules` in `cool.json` |
 | Feedback from people on what you made | Artifact: comments and drawings |
 | To share it with a person | Artifact: `cool_share` |
 | An email address that receives and sends mail | Artifact: every site has one (`cool_get_email_address`, `cool_list_emails`, `cool_send_email`) |
-| A server or bot that stays up, a scheduled job, a long task, any Ubuntu package or tool | VM |
+| A server or bot that stays up, a long task, a scheduled job that needs more than a function, any Ubuntu package or tool | VM |
 
 `cool_create_computer` makes a new computer with a VM; it serves nothing until a program runs. `cool_give_vm` or `cool_run_service` on a site, or a publish whose `cool.json` has `run` (such as `{"run": "npm install && node server.js", "port": 3000}`, which installs again on every restart; the publish succeeds once the port accepts connections), gives that site an always-on Ubuntu VM: 2 vCPUs, passwordless `sudo` and the same URL; once its port is exposed, the program answers every path of the URL (but `/api` on a site with functions) and serves its own static files. It is one-way: from then on `cool_publish` to it is refused; write its files with `cool_write_files`, and run commands with `cool_exec`. Its memory comes from the account's 8 GiB: one VM can use all of it, but all the account's computers share that one pool; giving another site a VM is refused at once when the pool has too little room (`account_memory_full`), and the account has at most 20 VMs. When the user's task needs a VM, go ahead: their request is the approval. Tell them the site now has a VM and what that means. Never do it to edit files or "test". Read `references/vm.md` first.
 

@@ -23,7 +23,7 @@ To change a site you did not just build, read its real files first: `cool_list_f
 
 All arguments of one call together are limited to 64 KiB. For anything larger, use the `cool` CLI (`cool publish`) if it is installed.
 
-An artifact can also have an API and a database, still with no VM. Add a `cool.json` file such as `{"functions": "api/worker.js", "database": true}`: `api/worker.js` is one bundled ES module, `export default { async fetch(request, env) { ... } }`, that answers every request under `/api/`, with `env.DB` as its SQLite database and `env.EMAIL.send(...)` to send mail from the site's address. When a request under `/api/` answers `function failed`, `cool_get_logs` shows why. Read `references/publish.md` before using it.
+An artifact can also have an API and a database, still with no VM. Add a `cool.json` file such as `{"functions": "api/worker.js", "database": true}`: `api/worker.js` is one bundled ES module in the Workers format, whose default export's `fetch` method takes `request` and `env` and answers every request under `/api/`, with `env.DB` as its SQLite database and `env.EMAIL.send(...)` to send mail from the site's address. When a request under `/api/` answers `function failed`, `cool_get_logs` shows why. Read `references/publish.md` before using it.
 
 ## Walk someone through it as a video
 

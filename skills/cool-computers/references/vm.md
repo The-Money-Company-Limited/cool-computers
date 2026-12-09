@@ -37,7 +37,7 @@ What changes:
 
 ## Secrets and integrations
 
-- `cool_set_secrets` creates or replaces a whole secret set (`secret_set`, `values` as `{"KEY": "value"}`, optional `proxy` as `{"KEY": "<host>"}` to keep a key off the computer). Never store your Cool Computers key in one; a value shaped like one is refused. `cool_list_secrets`, `cool_get_secret_metadata` (`secret_set`) and `cool_list_secret_audit` show names, keys and history, never values.
+- `cool_request_secrets` (`secret_set`, `keys`, optional `proxy` as `{"KEY": "<host>"}` to keep a key off the computer) returns a link for the user, who types the keys on that page, never in the chat; the set's other keys stay. Never ask for your Cool Computers key; a value shaped like one is refused. `cool_list_secrets`, `cool_get_secret_metadata` (`secret_set`) and `cool_list_secret_audit` show names, keys and history, never values.
 - Inside the computer, `cool secrets exec <set> -- <command>` gives one process the keys.
 - Integrations: Claude, Codex, Grok and GitHub (`cool_list_integrations`, `cool_connect_integration`; Claude returns a CLI command to finish connecting). Pi uses the Claude and Codex connections. Credentials stay on Cool Computers' servers; inside a computer, git and gh use GitHub automatically.
 - A shared computer gets no secret sets or integrations, except the set its own `cool.json` names for its functions.

@@ -17,5 +17,6 @@
   "mcpServers": "./.mcp.json",
   "license": "MIT",
   "icon": "./assets/icon.svg",
-  "privacyPolicyUrl": "https://www.cool.computer/privacy"
+  "privacyPolicyUrl": "https://www.cool.computer/privacy",
+  "version": "0.1.100"
 }

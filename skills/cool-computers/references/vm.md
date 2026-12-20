@@ -5,7 +5,7 @@ Use a VM only when the work needs a process that keeps running, a long task or a
 ## What gives a VM
 
 - `cool_create_computer` (`name`, up to 63 lowercase letters, digits and single hyphens; `visibility`; `auto_delete_after` such as `2h`, or left out for never) makes a new computer with a VM. It serves nothing until a program runs. For a page or a site, use `cool_publish` instead, with `visibility: "private"` for a private one.
-- `cool_give_vm` (`computer`) or `cool_run_service` on a site, or a publish whose `cool.json` has `run`, gives that site an always-on VM; the result says so. Only the owner can do this. VMs need Pro (`cool billing upgrade`); on Free it fails with `pro_required`.
+- `cool_give_vm` (`computer`) or `cool_run_service` on a site, or a publish whose `cool.json` has `run`, gives that site an always-on VM; the result says so. Only the owner can do this. VMs need the Pro plan; on Free it fails with `pro_required`.
 - Nothing else gives a VM: `cool_exec` and `cool_expose_port` on a site without a VM are refused (`needs_vm`), and the file tools never do.
 - When no host has room for a new VM, the call is retried on every host for up to 30 seconds, then fails with nothing changed: try again in a minute.
 
@@ -38,8 +38,8 @@ What changes:
 ## Secrets and integrations
 
 - `cool_request_secrets` (`secret_set`, `keys`, optional `proxy` as `{"KEY": "<host>"}` to keep a key off the computer) returns a link for the user, who types the keys on that page, never in the chat; the set's other keys stay. Never ask for your Cool Computers key; a value shaped like one is refused. `cool_list_secrets`, `cool_get_secret_metadata` (`secret_set`) and `cool_list_secret_audit` show names, keys and history, never values.
-- Inside the computer, `cool secrets exec <set> -- <command>` gives one process the keys.
-- Integrations: Claude, Codex, Grok and GitHub (`cool_list_integrations`, `cool_connect_integration`; Claude returns a CLI command to finish connecting). Pi uses the Claude and Codex connections. Credentials stay on Cool Computers' servers; inside a computer, git and gh use GitHub automatically.
+- Inside the computer (with `cool_exec`), `cool secrets exec <set> -- <command>` gives one process the keys.
+- Integrations: Claude, Codex, Grok, GitHub, Linear, Google Workspace, Slack and Notion (`cool_list_integrations`, `cool_connect_integration`). The owner connects Claude in the Cool Computers app, under Settings → Integrations. Pi uses the Claude and Codex connections. Credentials stay on Cool Computers' servers; inside a computer, git and gh use GitHub automatically. Connect one only when the user asks.
 - A shared computer gets no secret sets or integrations, except the set its own `cool.json` names for its functions.
 
 ## GitHub workspaces

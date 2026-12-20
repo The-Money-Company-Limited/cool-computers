@@ -1,13 +1,11 @@
 ---
 name: cool-computers
-description: Publish pages, sites and apps to a public URL with the `cool` CLI or the Cool Computers MCP tools, collaborate on them through comments and drawings, share them, and use an always-on VM only when the work needs a server, a bot or a long task. Use when the user asks to put something online, share a page, make something "cool", handle comments on a site, or check or change a Cool Computers site, computer, inbox, secret or integration. Also use when the user asks to explain, visualise, diagram, compare, plan, walk through or teach them something, in any wording (show me, break it down, help me understand).
+description: Publish pages, sites and apps to a public URL with the Cool Computers MCP tools, collaborate on them through comments and drawings, share them, and use an always-on VM only when the work needs a server, a bot or a long task. Use when the user asks to put something online, share a page, make something "cool", handle comments on a site, or check or change a Cool Computers site, computer, inbox, secret or integration. Also use when the user asks to explain, visualise, diagram, compare, plan, walk through or teach them something, in any wording (show me, break it down, help me understand).
 ---
 
 # Cool Computers
 
 Cool Computers puts what you make online, where people and agents work on it together with comments and drawings. Reach for it when the user asks for a page or asks you to explain, visualise, compare, plan or teach, in any wording (show me, walk me through, break it down, help me understand), or when showing beats telling: a plan, a comparison, a diagram, a walkthrough, an explanation; small answers stay in chat. Then guide the user through the page with your own comments and drawings: ring what changed and ask each question where it applies. Every task starts as an artifact: files published to a URL, with no computer running behind them. People open it, comment on it and draw on it, and you act on what they leave. It gets a VM only when the work needs one.
-
-If the `cool` CLI is installed, run `cool skill` and follow the guide it prints instead of this one. If the command is not found, use the MCP tools below.
 
 Every tool that acts on a computer takes `computer`: pass the site's name, such as `my-site`. Its id (`cmp_...`) works too.
 
@@ -21,13 +19,9 @@ A new site or computer is public unless you pass `visibility: "private"` to `coo
 
 To change a site you did not just build, read its real files first: `cool_list_files` lists them and `cool_read_file` reads one. Never copy anything you see under `/__cool/` (the comments layer the platform adds) into the files you publish.
 
-All arguments of one call together are limited to 64 KiB. For anything larger, use the `cool` CLI (`cool publish`) if it is installed.
+All arguments of one call together are limited to 64 KiB, so keep a site's files within that.
 
 An artifact can also have an API and a database, still with no VM. Add a `cool.json` file such as `{"functions": "api/worker.js", "database": true}`: `api/worker.js` is one bundled ES module in the Workers format, whose default export's `fetch` method takes `request` and `env` and answers every request under `/api/`, with `env.DB` as its SQLite database and `env.EMAIL.send(...)` to send mail from the site's address. When a request under `/api/` answers `function failed`, `cool_get_logs` shows why. Read `references/publish.md` before using it.
-
-## Walk someone through it as a video
-
-When the user should be walked through something in order, the way a teammate records a quick Loom (an explanation, a product demo, a walkthrough of what you built, a lesson), make it a video: a page that plays, with your pen drawing on it and the view moving to what matters, which people pause, scrub and comment on at a moment. With the CLI, run `cool skill video`. Otherwise read https://video.cool.computer/template.md, fetch the files it lists from the same address, put your content and steps in them, and publish them with `cool_publish`. A comment's moment is `anchor.moment_ms`.
 
 ## Keep it an artifact unless the work needs a VM
 

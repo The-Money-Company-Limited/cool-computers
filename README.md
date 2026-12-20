@@ -13,7 +13,26 @@ For Claude Code installations from this repository, plugin updates follow the so
 
 ## Before you start
 
-You need a Cool Computers account. Sign up at [cool.computer](https://www.cool.computer). Without an account, an agent can still publish with the [`cool` CLI](https://www.cool.computer/install) and give you a link to claim the site.
+You need a Cool Computers account: sign up at [cool.computer](https://www.cool.computer). The plugin signs in to it and does nothing without it.
+
+## Keys for other services
+
+The plugin needs no key or sign-in from another company: publishing, comments, sharing and VMs use only your Cool Computers account. Two optional features take one, and only when you give it yourself.
+
+**Keys you save in a secret set**, such as `OPENAI_API_KEY`, for code that calls another service. The agent calls `cool_request_secrets` and gives you a link; you type the key on that Cool Computers page, never in the chat, and no tool returns its value. Cool Computers stores it encrypted, for your whole account: a site's functions get the set its `cool.json` names, and code on any of your computers that is not shared with anyone can ask for any of your sets. A key reaches that code in one of two ways:
+
+- as an environment variable, which any code on that computer can read, commands the agent runs there included. A site without a VM runs its functions on Cloudflare's network, and they get only these;
+- or, for a key limited to one host (`proxy`, such as `api.openai.com`, which the page shows under the key), as a stand-in, on a computer with a VM only: Cool Computers' egress proxy puts the real key only in HTTPS requests to that host, and it never reaches the computer.
+
+From there the key goes to the service it belongs to, when your code calls it.
+
+**Services you connect** with `cool_connect_integration` or in the Cool Computers app:
+
+- **Claude, Codex and Grok.** You sign in to Anthropic, OpenAI or xAI on a temporary Cool Computers computer, deleted afterwards. Cool Computers stores the token encrypted on its servers, and your computers get a stand-in: the egress proxy puts the real token only in their requests to that company's own servers, so Claude Code, Codex and Grok on your computers run on your plan. Any code on a computer that is not shared can use the stand-in, so it can call that company as you.
+- **GitHub.** You authorize the Cool Computers GitHub app. The token is stored the same way; git and gh on your computers use a stand-in, and the proxy adds the real token only to their requests to GitHub, where they act as you.
+- **Linear, Slack and Notion.** You authorize read access. **Google Workspace**: you allow your calendar's free/busy times and the Drive files you choose, and Google's permission for those files also allows changing them; Cool Computers only reads them. These tokens stay on Cool Computers' servers and never reach your computers; they are used only to read for you, and for a private computer you approve.
+
+You can choose not to: nothing is saved or connected until you do it, and every feature but these works without them. Delete a set with `cool_delete_secrets` and disconnect a service with `cool_disconnect_integration`, or in the app, at any time. A computer you share with someone gets none of your sets or connections, except the set its own `cool.json` names for its functions.
 
 ## Install
 
@@ -67,7 +86,7 @@ codex plugin marketplace add The-Money-Company-Limited/cool-computers && codex p
 npx skills add The-Money-Company-Limited/cool-computers
 ```
 
-This installs the skill without the MCP server. With the [`cool` CLI](https://www.cool.computer/install) installed, the skill sends the agent to `cool skill`; otherwise connect the server too, as below.
+This installs the skill without the MCP server; connect the server too, as below.
 
 **MCP server only**, without the skill:
 
@@ -86,14 +105,11 @@ Ask your agent:
 List my Cool Computers sites and computers. Don't change anything.
 ```
 
-It should answer with your list, from `cool_list_computers` with the MCP server or `cool list` with the CLI.
+It should answer with your list, from `cool_list_computers`.
 
-## More for agents
+## Documentation
 
-- [llms.txt](https://www.cool.computer/llms.txt): the index of everything an agent can read
-- [setup.md](https://www.cool.computer/setup.md): the step-by-step setup, from a first published page to signing up and keeping it
-- [agents.md](https://www.cool.computer/agents.md): the agent guide for everything after setup
-- [Documentation](https://www.cool.computer/docs), with a setup page for each agent and chat app under [Connect your agent](https://www.cool.computer/docs/agents/overview)
+[cool.computer/docs](https://www.cool.computer/docs), with a setup page for each agent and chat app under [Connect your agent](https://www.cool.computer/docs/agents/overview).
 
 ## Issues
 

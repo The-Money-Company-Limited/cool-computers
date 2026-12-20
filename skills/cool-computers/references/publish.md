@@ -7,7 +7,7 @@
 - `visibility: "private"` creates the new site private: only the owner and the people it is shared with can open it. Without it a new site is public. `cool_set_computer_visibility` switches an existing site between `public` and `private`.
 - `files` is the whole release: every file, each a relative `path` with `content` (UTF-8) or `content_base64`, not both; a file you leave out stops being served. Mark a script a server runs with `"executable": true`.
 - Build framework apps first and publish the build output. Do not include `node_modules`; it is never served, so install dependencies in a `run` command.
-- All arguments together are limited to 64 KiB. Publish anything larger with the `cool` CLI (`cool publish <directory>`) or `POST /api/publish`.
+- All arguments together are limited to 64 KiB.
 
 ## Reading a site's files
 
@@ -38,7 +38,7 @@ Every site has an email address (`cool_get_email_address`) that receives mail wi
 ## Limits
 
 - Per release: 20,000 files, 25 MiB per file, 1 GiB in total; a release that runs on a VM is limited to 10,000 files and 512 MiB.
-- Per account: 5 GiB of published content and 100 new or claimed sites a day.
+- Per account: 5 GiB of published content and 100 new sites a day.
 
 ## Custom domains
 

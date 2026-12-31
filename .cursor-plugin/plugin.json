@@ -3,7 +3,7 @@
   "displayName": "Cool Computers",
   "description": "Put what you make online: dashboards, artifacts and apps that need a virtual machine. Collaborate and draw on the app itself, and your comments go back to your agent. Share with your team instantly and get their input.",
   "author": {
-    "name": "The Money Company Limited",
+    "name": "The London Money Company Limited",
     "url": "https://www.cool.computer"
   },
   "homepage": "https://www.cool.computer",
@@ -19,5 +19,5 @@
   "logo": "assets/icon.svg",
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
-  "version": "0.1.118"
+  "version": "0.1.119"
 }

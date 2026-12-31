@@ -2,7 +2,7 @@
   "name": "cool-computers",
   "description": "Put what you make online: dashboards, artifacts and apps that need a virtual machine. Collaborate and draw on the app itself, and your comments go back to Claude. Share with your team instantly and get their input.",
   "author": {
-    "name": "The Money Company Limited",
+    "name": "The London Money Company Limited",
     "url": "https://www.cool.computer"
   },
   "homepage": "https://www.cool.computer",
@@ -17,5 +17,5 @@
   "license": "MIT",
   "icon": "./assets/icon.svg",
   "privacyPolicyUrl": "https://www.cool.computer/privacy",
-  "version": "0.1.118"
+  "version": "0.1.119"
 }

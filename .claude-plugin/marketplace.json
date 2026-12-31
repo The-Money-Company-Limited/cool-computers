@@ -3,7 +3,7 @@
   "name": "cool-computers",
   "description": "Cool Computers' plugin for Claude Code: its MCP server and skill.",
   "owner": {
-    "name": "The Money Company Limited",
+    "name": "The London Money Company Limited",
     "url": "https://www.cool.computer"
   },
   "plugins": [

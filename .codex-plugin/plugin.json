@@ -2,7 +2,7 @@
   "name": "cool-computers",
   "description": "Put what you make online: dashboards, artifacts and apps that need a virtual machine. Collaborate and draw on the app itself, and your comments go back to your agent. Share with your team instantly and get their input.",
   "author": {
-    "name": "The Money Company Limited",
+    "name": "The London Money Company Limited",
     "url": "https://www.cool.computer"
   },
   "homepage": "https://www.cool.computer/docs",
@@ -20,7 +20,7 @@
     "displayName": "Cool Computers",
     "shortDescription": "Publish what you make and work on it with people",
     "longDescription": "Put what you make online: dashboards, artifacts and apps that need a virtual machine. Collaborate and draw on the app itself, and your comments go back to your agent. Share with your team instantly and get their input.",
-    "developerName": "The Money Company Limited",
+    "developerName": "The London Money Company Limited",
     "category": "Developer Tools",
     "capabilities": [
       "Read",
@@ -39,5 +39,5 @@
     "composerIcon": "./assets/icon.svg"
   },
   "license": "MIT",
-  "version": "0.1.118"
+  "version": "0.1.119"
 }

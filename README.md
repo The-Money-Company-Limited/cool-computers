@@ -5,7 +5,7 @@ Cool Computers puts what your agent makes online at `name.cool.computer`, where 
 ## What it ships
 
 - **The Cool Computers MCP server**, `https://api.cool.computer/mcp`. It runs on Cool Computers, not on your machine, and signs in with OAuth the first time you use it.
-- **The `cool-computers` skill**, which teaches the agent when to publish an artifact, how to work through comments and drawings, and when a site needs a VM. Its references cover publishing, collaborating, VMs and reading a 3D part.
+- **The `cool-computers` skill**, which teaches the agent when to publish an artifact, how to work through comments and drawings, and when a site needs a VM. Its references hold the details.
 
 These files are all text and one icon. The plugin has no hook, script or program, and runs nothing on your machine.
 

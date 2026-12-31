@@ -23,7 +23,9 @@ To change a site you did not just build, read its real files first: `cool_list_f
 
 All arguments of one call together are limited to 64 KiB, so keep a site's files within that.
 
-An artifact can also have an API and a database, still with no VM. Add a `cool.json` file such as `{"functions": "api/worker.js", "database": true}`: `api/worker.js` is one bundled ES module in the Workers format, whose default export's `fetch` method takes `request` and `env` and answers every request under `/api/`, with `env.DB` as its SQLite database and `env.EMAIL.send(...)` to send mail from the site's address. When a request under `/api/` answers `function failed`, `cool_get_logs` shows why. Read `references/publish.md` before using it.
+An artifact can also have an API and a database, still with no VM, through a `cool.json` file: the description of `cool_publish` gives its form, and `cool_get_logs` shows why a function failed.
+
+Read `references/publish.md` before using it.
 
 ## Keep it an artifact unless the work needs a VM
 
@@ -37,7 +39,9 @@ An artifact can also have an API and a database, still with no VM. Add a `cool.j
 | An email address that receives and sends mail | Artifact: every site has one (`cool_get_email_address`, `cool_list_emails`, `cool_send_email`) |
 | A server or bot that stays up, a long task, a scheduled job that needs more than a function, any Ubuntu package or tool | VM |
 
-`cool_create_computer` makes a new computer with a VM; it serves nothing until a program runs. `cool_give_vm` or `cool_run_service` on a site, or a publish whose `cool.json` has `run` (the command that starts its server, with `port`; the publish succeeds once the port accepts connections), gives that site an always-on Ubuntu VM: 2 vCPUs, administrator rights and the same URL; once its port is exposed, the program answers every path of the URL (but `/api` on a site with functions) and serves its own static files. It is one-way: from then on `cool_publish` to it is refused; write its files with `cool_write_files`, and run commands with `cool_exec`. Its memory comes from the account's 8 GiB: one VM can use all of it, but all the account's computers share that one pool; giving another site a VM is refused at once when the pool has too little room (`account_memory_full`), and the account has at most 20 VMs. When the user's task needs a VM, go ahead: their request is the approval. Tell them the site now has a VM and what that means. Never do it to edit files or "test". Read `references/vm.md` first.
+`cool_give_vm` or `cool_run_service` gives a site an always-on Ubuntu VM, on the Pro plan, and `cool_create_computer` makes a new computer with one. For a site it is one-way: from then on `cool_publish` to it is refused. Never do it to edit files or "test", and tell the user the site now has a VM and what that means.
+
+Read `references/vm.md` before any VM work. When the user's task needs a VM, go ahead: their request is the approval.
 
 ## Before you change anything
 

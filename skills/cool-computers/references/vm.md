@@ -19,7 +19,7 @@ What changes:
 
 ## The computer
 
-- 2 vCPUs, Ubuntu 24.04, no swap. User `runtime` with administrator rights without a password. Preinstalled: Python 3, Node 22, Go, git, gh, build tools, Claude Code, Codex and Pi.
+- 2 vCPUs, Ubuntu 24.04, no swap. User `runtime` with administrator rights without a password. Preinstalled: Python 3, Node 22, Go, git, gh, build tools, Claude Code, Codex, Grok, Antigravity (`agy`) and Pi. An older VM may not have `agy`: [install it there](https://antigravity.google/docs/install/).
 - Memory: one VM can use up to the account's full 8 GiB (`free` shows 8 GiB), but all the account's computers share that one 8 GiB pool, and the account has at most 20 VMs. Memory a computer frees goes back to the pool, so an idle computer holds about 110 MiB. When the pool has too little room, giving another site a VM is refused at once (`account_memory_full`); stopping a program that holds memory, or deleting a computer, makes room.
 - Outbound internet is open by default; private network ranges are blocked. `cool_get_computer_network`, `cool_set_computer_network` and `cool_list_network_denials` show and change it.
 
@@ -39,7 +39,7 @@ What changes:
 
 - `cool_request_secrets` (`secret_set`, `keys`, optional `proxy` as `{"KEY": "<host>"}` to keep a key off the computer) returns a link for the user, who types the keys on that page, never in the chat; the set's other keys stay. Never ask for your Cool Computers key; a value shaped like one is refused. `cool_list_secrets`, `cool_get_secret_metadata` (`secret_set`) and `cool_list_secret_audit` show names, keys and history, never values.
 - For a single command, the `cool` program that comes with the computer gives one process a set's keys: run its `secrets exec` with `cool_exec`, and read its help first.
-- Integrations (`cool_list_integrations` shows them all, `cool_connect_integration` connects one): Codex, Grok and GitHub, and services Cool Computers only reads from, such as Google Workspace, Slack, Notion, Linear and Airtable. Claude Code is not one of them: the owner starts it on the computer, follows Anthropic's sign-in, and signs out of it before sharing the computer. Never ask for the code or a token. Pi uses the Codex connection. Credentials stay on Cool Computers' servers; inside a computer, git and gh use GitHub automatically. Connect one only when the user asks.
+- Integrations (`cool_list_integrations` shows them all, `cool_connect_integration` connects one): Claude Code, Codex, Grok, Antigravity and GitHub, and services Cool Computers only reads from, such as Google Workspace, Slack, Notion, Linear and Airtable. Claude Code and Antigravity give the owner a code to paste, so the owner connects those two in the app, in Settings → Integrations; never ask for a code or a token. Every computer that is not shared holds Claude Code's sign-in and the access that Antigravity gets from Google, good for an hour; all other credentials stay on Cool Computers' servers. Pi uses the Codex connection, and git and gh use GitHub automatically. Connect one only when the user asks.
 - A shared computer gets no integrations, and only the secret sets it already uses: the one its own `cool.json` names, and those its services were started with. A service keeps its sets, also when an editor restarts it. A key limited to one host stops working in its services while the computer is shared, except in the site's functions.
 
 ## GitHub workspaces
